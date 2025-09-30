@@ -9,6 +9,11 @@ import { Footer } from '@/components/shared/footer';
 export const metadata: Metadata = {
   title: 'OmniEats',
   description: 'Your city, delivered.',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+  },
 };
 
 export default function RootLayout({
