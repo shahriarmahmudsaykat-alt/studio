@@ -28,12 +28,18 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function LoginPage() {
   const [role, setRole] = useState("customer");
+  const [email, setEmail] = useState("");
   const router = useRouter();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would typically handle authentication
-    // For now, we'll just redirect based on the selected role
+    // In a real app, you would have a proper authentication system.
+    // This is a simplified logic for prototyping.
+    if (email.toLowerCase() === 'admin@example.com') {
+      router.push('/admin');
+      return;
+    }
+    
     switch (role) {
       case "partner":
         router.push("/partner");
@@ -95,6 +101,8 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="space-y-2">
