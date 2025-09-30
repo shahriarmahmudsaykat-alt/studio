@@ -3,17 +3,12 @@
 import Link from 'next/link';
 import {
   Menu,
-  Search,
   ShoppingCart,
-  User,
-  Utensils,
-  Bike,
   Building,
   Home,
-  Package,
+  Bike,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import {
   DropdownMenu,
@@ -27,6 +22,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Logo } from './logo';
 import { useCart } from '@/hooks/use-cart';
 import { CartSheetContent } from '../cart-sheet-content';
+import { useRouter } from 'next/navigation';
 
 const navItems = [
   { href: '/', label: 'Home', icon: Home },
@@ -37,6 +33,12 @@ const navItems = [
 export function Header() {
   const { getCartCount } = useCart();
   const cartCount = getCartCount();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // In a real app, you'd clear user session/token here.
+    router.push('/login');
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -126,7 +128,7 @@ export function Header() {
               </DropdownMenuItem>
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Log out</DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
