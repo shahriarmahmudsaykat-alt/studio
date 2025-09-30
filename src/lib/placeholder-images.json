@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A bustling city street at dusk with blurred lights, conveying a sense of speed and urban life.",
+      "imageUrl": "https://images.unsplash.com/photo-1513061379709-ef0cd1695189?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzU5MjM2Mjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city night"
+    },
+    {
+      "id": "restaurant-1",
+      "description": "The exterior of a modern, upscale pizzeria with warm lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1758835382995-acc5e2592d6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaXp6ZXJpYSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1OTI0MDMwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pizzeria exterior"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "A cozy, well-lit sushi bar with a chef preparing food.",
+      "imageUrl": "https://images.unsplash.com/photo-1732772880251-e11140b04e40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VzaGklMjBiYXJ8ZW58MHx8fHwxNzU5MTY3NDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi bar"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "The facade of a vibrant taco truck at a food festival.",
+      "imageUrl": "https://images.unsplash.com/photo-1600753707767-59aa550cc4ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGFjbyUyMHRydWNrfGVufDB8fHx8MTc1OTE3NzI1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "taco truck"
+    },
+    {
+      "id": "restaurant-4",
+      "description": "A healthy salad and juice bar with fresh ingredients on display.",
+      "imageUrl": "https://images.unsplash.com/photo-1734770318259-718957e19507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzYWxhZCUyMGJhcnxlbnwwfHx8fDE3NTkyMjA5OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salad bar"
+    },
+    {
+      "id": "restaurant-5",
+      "description": "A classic American diner with neon signs.",
+      "imageUrl": "https://images.unsplash.com/photo-1579504113633-f754a0da2438?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGluZXIlMjBleHRlcmlvcnxlbnwwfHx8fDE3NTkyNDAzMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "diner exterior"
+    },
+    {
+      "id": "restaurant-6",
+      "description": "An elegant Indian restaurant with traditional decor.",
+      "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxpbmRpYW4lMjByZXN0YXVyYW50fGVufDB8fHx8MTc1OTI0MDMwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian restaurant"
+    },
+    {
+      "id": "restaurant-7",
+      "description": "A bustling Thai street food stall.",
+      "imageUrl": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0aGFpJTIwZm9vZHxlbnwwfHx8fDE3NTkyNDAzMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thai food"
+    },
+    {
+      "id": "restaurant-8",
+      "description": "A modern cafe with people enjoying coffee.",
+      "imageUrl": "https://images.unsplash.com/photo-1684006997322-6a5128f44816?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9kZXJuJTIwY2FmZXxlbnwwfHx8fDE3NTkxMzAwNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern cafe"
+    },
+    {
+      "id": "food-pizza",
+      "description": "A delicious-looking Margherita pizza on a wooden board.",
+      "imageUrl": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwaXp6YXxlbnwwfHx8fDE3NTkxNTY3NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pizza"
+    },
+    {
+      "id": "food-sushi",
+      "description": "A colorful platter of assorted sushi rolls.",
+      "imageUrl": "https://images.unsplash.com/photo-1677632227496-be77ffe5e13d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MHx8fHwxNzU5MjQwMzAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi platter"
+    },
+    {
+      "id": "food-tacos",
+      "description": "Three crispy tacos with various fillings.",
+      "imageUrl": "https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGFjb3N8ZW58MHx8fHwxNzU5MjE5NDQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tacos"
+    },
+    {
+      "id": "food-salad",
+      "description": "A fresh and healthy garden salad in a white bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1642346881079-56938000f95d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnYXJkZW4lMjBzYWxhZHxlbnwwfHx8fDE3NTkyNDAzMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "garden salad"
+    },
+    {
+      "id": "food-burger",
+      "description": "A juicy cheeseburger with fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1643405509029-e5bc9f66d54d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGVlc2VidXJnZXIlMjBmcmllc3xlbnwwfHx8fDE3NTkyMDUyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheeseburger fries"
+    },
+    {
+      "id": "food-curry",
+      "description": "A bowl of rich chicken tikka masala.",
+      "imageUrl": "https://images.unsplash.com/photo-1707448829764-9474458021ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjaGlja2VuJTIwY3Vycnl8ZW58MHx8fHwxNzU5MTU2OTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chicken curry"
+    },
+    {
+      "id": "food-pad-thai",
+      "description": "A plate of Pad Thai noodles with shrimp.",
+      "imageUrl": "https://images.unsplash.com/photo-1550967977-2ab262149a5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYWQlMjB0aGFpfGVufDB8fHx8MTc1OTI0MDMwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad thai"
+    },
+    {
+      "id": "food-coffee",
+      "description": "A cup of latte with art.",
+      "imageUrl": "https://images.unsplash.com/photo-1563311977-d285756282dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsYXR0ZSUyMGFydHxlbnwwfHx8fDE3NTkxMzc4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "latte art"
+    },
+    {
+      "id": "track-map",
+      "description": "A stylized map of a city with a route marked on it.",
+      "imageUrl": "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc1OTE3MTkxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    }
+  ]
 }
