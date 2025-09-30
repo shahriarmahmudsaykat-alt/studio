@@ -13,6 +13,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/shared/logo";
 import { Separator } from "@/components/ui/separator";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { User, Building, Bike } from "lucide-react";
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -23,6 +27,27 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function LoginPage() {
+  const [role, setRole] = useState("customer");
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Here you would typically handle authentication
+    // For now, we'll just redirect based on the selected role
+    switch (role) {
+      case "partner":
+        router.push("/partner");
+        break;
+      case "courier":
+        router.push("/delivery");
+        break;
+      case "customer":
+      default:
+        router.push("/");
+        break;
+    }
+  };
+
   return (
     <div className="flex min-h-dvh items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-sm">
@@ -30,13 +55,39 @@ export default function LoginPage() {
           <div className="mb-4 flex justify-center">
             <Logo />
           </div>
-          <CardTitle className="text-2xl">Welcome Back</CardTitle>
+          <CardTitle className="text-2xl">Sign In</CardTitle>
           <CardDescription>
-            Enter your credentials to access your account.
+            Choose your role and enter your details to continue.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={handleLogin}>
+            <div className="space-y-3">
+              <Label>I am a...</Label>
+              <RadioGroup defaultValue="customer" value={role} onValueChange={setRole} className="grid grid-cols-3 gap-2">
+                <div>
+                  <RadioGroupItem value="customer" id="customer" className="peer sr-only" />
+                  <Label htmlFor="customer" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-3 text-sm hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    <User className="mb-1 h-5 w-5" />
+                    Customer
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="partner" id="partner" className="peer sr-only" />
+                  <Label htmlFor="partner" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-3 text-sm hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    <Building className="mb-1 h-5 w-5" />
+                    Partner
+                  </Label>
+                </div>
+                <div>
+                  <RadioGroupItem value="courier" id="courier" className="peer sr-only" />
+                  <Label htmlFor="courier" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-3 text-sm hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    <Bike className="mb-1 h-5 w-5" />
+                    Courier
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -53,17 +104,16 @@ export default function LoginPage() {
                   href="#"
                   className="ml-auto inline-block text-sm underline"
                 >
-                  Forgot your password?
+                  Forgot password?
                 </Link>
               </div>
               <Input id="password" type="password" required />
             </div>
             <Button type="submit" className="w-full">
-              Log In
+              Sign In
             </Button>
           </form>
           <div className="relative my-6">
-            <Separator />
             <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
             </div>
