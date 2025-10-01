@@ -14,7 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
-import { DollarSign, Users, ShoppingCart, Activity } from "lucide-react";
+import { DollarSign, ShoppingCart, CheckCircle, Activity } from "lucide-react";
 
 export default function AdminDashboard() {
   return (
@@ -35,19 +35,17 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Total Users
-            </CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+2350</div>
-            <p className="text-xs text-muted-foreground">
-              +180.1% from last month
-            </p>
-          </CardContent>
-        </Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Completed Orders</CardTitle>
+              <CheckCircle className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">+8,432</div>
+              <p className="text-xs text-muted-foreground">
+                +15.2% from last month
+              </p>
+            </CardContent>
+          </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
@@ -62,13 +60,13 @@ export default function AdminDashboard() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Now</CardTitle>
+            <CardTitle className="text-sm font-medium">Live Orders</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+573</div>
+            <div className="text-2xl font-bold">+57</div>
             <p className="text-xs text-muted-foreground">
-              +201 since last hour
+              +12 since last hour
             </p>
           </CardContent>
         </Card>
@@ -78,7 +76,7 @@ export default function AdminDashboard() {
           <CardHeader>
             <CardTitle>Recent Orders</CardTitle>
             <CardDescription>
-              A list of the most recent orders.
+              A list of the most recent orders across the platform.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -100,7 +98,7 @@ export default function AdminDashboard() {
                     </div>
                   </TableCell>
                    <TableCell>
-                    <Badge variant="outline">Delivered</Badge>
+                    <Badge variant="outline" className="bg-green-500/20 text-green-700">Delivered</Badge>
                   </TableCell>
                   <TableCell>2023-06-23</TableCell>
                   <TableCell className="text-right">$250.00</TableCell>
@@ -117,6 +115,19 @@ export default function AdminDashboard() {
                   </TableCell>
                   <TableCell>2023-06-24</TableCell>
                   <TableCell className="text-right">$150.00</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>
+                    <div className="font-medium">Noah Williams</div>
+                    <div className="hidden text-sm text-muted-foreground md:inline">
+                      noah@example.com
+                    </div>
+                  </TableCell>
+                   <TableCell>
+                    <Badge variant="outline" className="bg-blue-500/20 text-blue-700">Out for Delivery</Badge>
+                  </TableCell>
+                  <TableCell>2023-06-24</TableCell>
+                  <TableCell className="text-right">$85.50</TableCell>
                 </TableRow>
               </TableBody>
             </Table>
