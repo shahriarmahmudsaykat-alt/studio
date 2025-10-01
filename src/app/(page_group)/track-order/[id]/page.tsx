@@ -12,12 +12,13 @@ import { Button } from "@/components/ui/button";
 
 export const dynamic = 'force-dynamic';
 
+// Since order IDs are dynamic, we return an empty array.
+// This tells Next.js to generate these pages on-demand (server-side rendering)
+// instead of trying to generate them at build time.
 export async function generateStaticParams() {
-  // Since order IDs are dynamic and not known at build time,
-  // we return an empty array. This tells Next.js to generate
-  // these pages on-demand.
   return [];
 }
+
 
 const STEPS = [
   { status: 'Order Placed', icon: CheckCircle, completed: true },
