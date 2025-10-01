@@ -1,3 +1,4 @@
+"use client"
 import Link from 'next/link';
 import {
   Home,
@@ -11,7 +12,6 @@ import {
 
 import { Badge } from '@/components/ui/badge';
 import { Logo } from '@/components/shared/logo';
-import { Header } from '@/components/shared/header';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useRouter } from 'next/navigation';
+import { useRouter } from "next/navigation";
 
 const AdminMobileNav = () => (
   <Sheet>
