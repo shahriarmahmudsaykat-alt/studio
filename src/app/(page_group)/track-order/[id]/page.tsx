@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Card,
   CardContent,
@@ -9,25 +11,42 @@ import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import { CheckCircle, Circle, Loader, Bike } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 
+// This tells Next.js to generate these pages on-demand.
 export const dynamic = 'force-dynamic';
 
-// Since order IDs are dynamic, we return an empty array.
-// This tells Next.js to generate these pages on-demand (server-side rendering)
-// instead of trying to generate them at build time.
+// We provide an empty implementation for generateStaticParams
+// because `output: 'export'` in next.config.ts requires it for dynamic routes.
+// However, since the page is dynamically rendered, we don't need to pre-build any paths.
 export async function generateStaticParams() {
   return [];
 }
 
-
-const STEPS = [
-  { status: 'Order Placed', icon: CheckCircle, completed: true },
-  { status: 'Preparing', icon: Loader, completed: true, isCurrent: false, className: "animate-spin" },
-  { status: 'Out for Delivery', icon: Bike, completed: false, isCurrent: true },
-  { status: 'Delivered', icon: Circle, completed: false, isCurrent: false },
+const ALL_STEPS = [
+  { status: 'Order Placed', icon: CheckCircle },
+  { status: 'Preparing', icon: Loader, className: "animate-spin" },
+  { status: 'Out for Delivery', icon: Bike },
+  { status: 'Delivered', icon: CheckCircle },
 ];
 
+
 export default function TrackOrderPage({ params }: { params: { id: string } }) {
+  // In a real app, you would fetch the order status from your backend.
+  // We'll simulate a progression for demonstration purposes.
+  const [currentStepIndex, setCurrentStepIndex] = useState(2);
+
+  useEffect(() => {
+    // Simulate order progress
+    if (currentStepIndex < ALL_STEPS.length - 1) {
+      const timer = setTimeout(() => {
+        setCurrentStepIndex(currentStepIndex + 1);
+      }, 15000); // Move to next step every 15 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [currentStepIndex]);
+
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-8">
@@ -69,19 +88,24 @@ export default function TrackOrderPage({ params }: { params: { id: string } }) {
             <CardContent>
               <div className="relative pl-4">
                 <div className="absolute left-6 top-4 bottom-4 w-0.5 bg-border"></div>
-                {STEPS.map((step, index) => (
-                  <div key={index} className="relative flex items-start gap-4 mb-8">
-                    <div className="z-10 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-background">
-                       <div className={`flex h-8 w-8 items-center justify-center rounded-full ${step.completed ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
-                        <step.icon className={`h-5 w-5 ${step.className || ''} ${step.isCurrent ? 'text-primary' : ''}`} />
-                       </div>
-                    </div>
-                    <div>
-                      <h4 className={`font-semibold ${step.isCurrent ? 'text-primary' : ''}`}>{step.status}</h4>
-                      {step.isCurrent && <p className="text-sm text-muted-foreground">Your order is on its way.</p>}
-                    </div>
-                  </div>
-                ))}
+                {ALL_STEPS.map((step, index) => {
+                    const isCompleted = index < currentStepIndex;
+                    const isCurrent = index === currentStepIndex;
+
+                    return (
+                      <div key={index} className="relative flex items-start gap-4 mb-8">
+                        <div className="z-10 mt-1 flex h-10 w-10 items-center justify-center rounded-full bg-background">
+                           <div className={`flex h-8 w-8 items-center justify-center rounded-full ${isCompleted || isCurrent ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+                            <step.icon className={`h-5 w-5 ${isCurrent ? step.className || '' : ''}`} />
+                           </div>
+                        </div>
+                        <div>
+                          <h4 className={`font-semibold ${isCurrent ? 'text-primary' : ''}`}>{step.status}</h4>
+                          {isCurrent && <p className="text-sm text-muted-foreground">Your order is on its way.</p>}
+                        </div>
+                      </div>
+                    )
+                })}
               </div>
                <Separator className="my-6" />
                <div className="space-y-4">
