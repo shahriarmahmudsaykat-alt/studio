@@ -3,8 +3,6 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/hooks/use-cart';
-import { Header } from '@/components/shared/header';
-import { Footer } from '@/components/shared/footer';
 
 export const metadata: Metadata = {
   title: 'OmniEats',
@@ -30,11 +28,7 @@ export default function RootLayout({
       </head>
       <body className={cn('min-h-screen bg-background font-body antialiased')}>
         <CartProvider>
-          <div className="relative flex min-h-dvh flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          {children}
           <Toaster />
         </CartProvider>
       </body>
