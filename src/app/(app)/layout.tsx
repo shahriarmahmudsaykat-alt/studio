@@ -1,5 +1,6 @@
 import { Header } from '@/components/shared/header';
 import { Footer } from '@/components/shared/footer';
+import { CartProvider } from '@/hooks/use-cart';
 
 export default function AppLayout({
   children,
@@ -7,10 +8,12 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-dvh flex-col">
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </div>
+    <CartProvider>
+      <div className="relative flex min-h-dvh flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
+    </CartProvider>
   );
 }

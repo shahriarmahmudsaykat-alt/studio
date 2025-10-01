@@ -9,6 +9,7 @@ import {
 
 import { Badge } from '@/components/ui/badge';
 import { Logo } from '@/components/shared/logo';
+import { Header } from '@/components/shared/header';
 
 export default function AdminLayout({
   children,
@@ -67,8 +68,8 @@ export default function AdminLayout({
         </div>
       </div>
       <div className="flex flex-col">
-        {/* The Header is provided by the parent (app) layout */}
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 pt-20">
+        <Header />
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
            <div className='flex items-center'>
                  <h1 className="text-lg font-semibold md:text-2xl">Admin Dashboard</h1>
             </div>

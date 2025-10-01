@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { CartProvider } from '@/hooks/use-cart';
 
 export const metadata: Metadata = {
   title: 'OmniEats',
@@ -27,10 +26,8 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('min-h-screen bg-background font-body antialiased')}>
-        <CartProvider>
-          {children}
-          <Toaster />
-        </CartProvider>
+        {children}
+        <Toaster />
       </body>
     </html>
   );
