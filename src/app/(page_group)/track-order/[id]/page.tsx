@@ -21,6 +21,7 @@ export async function generateStaticParams() {
   return [];
 }
 
+
 const ALL_STEPS = [
   { status: 'Order Placed', icon: CheckCircle },
   { status: 'Preparing', icon: Loader, className: "animate-spin" },
