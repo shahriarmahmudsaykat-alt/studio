@@ -4,7 +4,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/ui/card"
 import {
   Table,
   TableBody,
@@ -12,149 +12,157 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { BarChart, Building, CheckCircle, DollarSign, Utensils, XCircle } from "lucide-react";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  Bar,
-  XAxis,
-  YAxis,
-  BarChart as RechartsBarChart,
-} from "@/components/ui/chart";
+} from "@/components/ui/table"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { DollarSign, Utensils, Users, ArrowUpRight, Activity } from "lucide-react";
+import Link from "next/link";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
-const chartData = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
-  { month: "April", desktop: 73 },
-  { month: "May", desktop: 209 },
-  { month: "June", desktop: 214 },
+const recentOrders = [
+  { id: 'ORD-23456', user: 'Liam Johnson', total: 45.50, status: 'Preparing' },
+  { id: 'ORD-23457', user: 'Olivia Smith', total: 12.99, status: 'Delivered' },
+  { id: 'ORD-23458', user: 'Noah Williams', total: 88.75, status: 'Pending' },
+  { id: 'ORD-23459', user: 'Emma Brown', total: 25.00, status: 'Delivered' },
+  { id: 'ORD-23460', user: 'James Jones', total: 15.25, status: 'Preparing' },
 ];
 
-const chartConfig = {
-  desktop: {
-    label: "Sales",
-    color: "hsl(var(--primary))",
-  },
-};
-
-const liveOrders = [
-  { id: 'ORD-23456', items: 3, total: 45.50, time: '2 min ago' },
-  { id: 'ORD-23457', items: 1, total: 12.99, time: '5 min ago' },
-  { id: 'ORD-23458', items: 5, total: 88.75, time: '8 min ago' },
-];
+const recentSignups = [
+    { name: "Olivia Martin", email: "olivia.martin@email.com", avatar: "https://picsum.photos/seed/u1/40/40" },
+    { name: "Jackson Lee", email: "jackson.lee@email.com", avatar: "https://picsum.photos/seed/u2/40/40" },
+    { name: "Isabella Nguyen", email: "isabella.nguyen@email.com", avatar: "https://picsum.photos/seed/u3/40/40" },
+    { name: "William Kim", email: "will@email.com", avatar: "https://picsum.photos/seed/u4/40/40" },
+    { name: "Sofia Davis", email: "sofia.davis@email.com", avatar: "https://picsum.photos/seed/u5/40/40" },
+]
 
 export default function PartnerPage() {
   return (
-    <div className="bg-muted/40 min-h-screen">
-      <div className="container mx-auto px-4 py-8 md:py-12">
-        <header className="flex items-center gap-4 mb-8">
-          <Building className="h-10 w-10 text-primary" />
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold font-headline">Partner Dashboard</h1>
-            <p className="text-muted-foreground">Welcome back, Pizzeria Delizioso!</p>
-          </div>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <>
+        <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">
+                Total Revenue
+              </CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">$45,231.89</div>
-              <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+              <p className="text-xs text-muted-foreground">
+                +20.1% from last month
+              </p>
             </CardContent>
           </Card>
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
-              <Utensils className="h-4 w-4 text-muted-foreground" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">New Customers</CardTitle>
+              <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">+2350</div>
-              <p className="text-xs text-muted-foreground">+180.1% from last month</p>
+              <p className="text-xs text-muted-foreground">
+                +180.1% from last month
+              </p>
             </CardContent>
           </Card>
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Live Orders</CardTitle>
-              <div className="h-4 w-4 relative flex items-center justify-center">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </div>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Orders Today</CardTitle>
+              <Utensils className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">3</div>
-              <p className="text-xs text-muted-foreground">Awaiting acceptance</p>
+              <div className="text-2xl font-bold">+1,234</div>
+              <p className="text-xs text-muted-foreground">
+                +19% from yesterday
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Live Orders</CardTitle>
+               <Activity className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">+3</div>
+              <p className="text-xs text-muted-foreground">
+                Awaiting acceptance
+              </p>
             </CardContent>
           </Card>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-          <div className="lg:col-span-3">
-            <Card>
-              <CardHeader>
-                <CardTitle>Live Orders</CardTitle>
-                <CardDescription>Accept or reject new orders in real-time.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Order ID</TableHead>
-                      <TableHead>Items</TableHead>
-                      <TableHead>Total</TableHead>
-                      <TableHead>Time</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {liveOrders.map(order => (
-                      <TableRow key={order.id}>
-                        <TableCell className="font-medium">{order.id}</TableCell>
-                        <TableCell>{order.items}</TableCell>
-                        <TableCell>${order.total.toFixed(2)}</TableCell>
-                        <TableCell>{order.time}</TableCell>
-                        <TableCell className="text-right space-x-2">
-                          <Button variant="outline" size="icon" className="border-green-500 text-green-500 hover:bg-green-500 hover:text-white">
-                            <CheckCircle className="h-4 w-4" />
-                          </Button>
-                           <Button variant="outline" size="icon" className="border-red-500 text-red-500 hover:bg-red-500 hover:text-white">
-                            <XCircle className="h-4 w-4" />
-                          </Button>
+        <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
+          <Card className="xl:col-span-2">
+            <CardHeader className="flex flex-row items-center">
+              <div className="grid gap-2">
+                <CardTitle>Recent Orders</CardTitle>
+                <CardDescription>
+                  You have 265 orders this month.
+                </CardDescription>
+              </div>
+              <Button asChild size="sm" className="ml-auto gap-1">
+                <Link href="/partner/orders">
+                  View All
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Customer</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Amount</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {recentOrders.slice(0,5).map(order => (
+                     <TableRow key={order.id}>
+                        <TableCell>
+                          <div className="font-medium">{order.user}</div>
+                          <div className="hidden text-sm text-muted-foreground md:inline">
+                            {order.id}
+                          </div>
                         </TableCell>
+                        <TableCell>
+                          <Badge variant={order.status === 'Delivered' ? 'default' : 'secondary' } className={order.status === 'Delivered' ? 'bg-green-600' : ''}>
+                            {order.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">${order.total.toFixed(2)}</TableCell>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="lg:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Sales Overview</CardTitle>
-                <CardDescription>January - June 2024</CardDescription>
-              </CardHeader>
-              <CardContent>
-                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-                    <RechartsBarChart accessibilityLayer data={chartData}>
-                        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} fontSize={12} />
-                        <ChartTooltip content={<ChartTooltipContent />} />
-                        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-                    </RechartsBarChart>
-                </ChartContainer>
-              </CardContent>
-            </Card>
-          </div>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>New Sign-ups</CardTitle>
+              <CardDescription>
+                You gained 5 new customers this week.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-6">
+                {recentSignups.map(signup => (
+                    <div key={signup.email} className="flex items-center gap-4">
+                        <Avatar className="hidden h-9 w-9 sm:flex">
+                        <AvatarImage src={signup.avatar} alt="Avatar" />
+                        <AvatarFallback>{signup.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="grid gap-1">
+                        <p className="text-sm font-medium leading-none">
+                            {signup.name}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            {signup.email}
+                        </p>
+                        </div>
+                    </div>
+                ))}
+            </CardContent>
+          </Card>
         </div>
-      </div>
-    </div>
-  );
+    </>
+  )
 }

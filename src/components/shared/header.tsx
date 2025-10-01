@@ -10,6 +10,8 @@ import {
   PanelLeft,
   Users,
   Bell,
+  LineChart,
+  Utensils,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -44,8 +46,25 @@ export function Header() {
     router.push('/login');
   };
 
-  // Special header for admin pages
-  if (pathname.startsWith('/admin')) {
+  const isAdminPage = pathname.startsWith('/admin');
+  const isPartnerPage = pathname.startsWith('/partner');
+
+  // Special header for admin & partner pages
+  if (isAdminPage || isPartnerPage) {
+    const isPartner = isPartnerPage && !isAdminPage; // Ensure it's not the admin page trying to be a partner page
+    const menuLinks = isPartner ? [
+        { href: '/partner', label: 'Dashboard', icon: Home },
+        { href: '/partner/orders', label: 'Orders', icon: ShoppingCart },
+        { href: '/partner/menu', label: 'Menu', icon: Utensils },
+        { href: '/partner/analytics', label: 'Analytics', icon: LineChart },
+    ] : [
+        { href: '/admin', label: 'Dashboard', icon: Home },
+        { href: '#', label: 'Orders', icon: ShoppingCart },
+        { href: '#', label: 'Users', icon: Users },
+        { href: '#', label: 'Restaurants', icon: Building },
+        { href: '#', label: 'Analytics', icon: LineChart },
+    ]
+    
     return (
       <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
         <Sheet>
@@ -58,34 +77,16 @@ export function Header() {
           <SheetContent side="left" className="sm:max-w-xs">
             <nav className="grid gap-6 text-lg font-medium">
               <Logo />
-              <Link
-                href="#"
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-              >
-                <Home className="h-5 w-5" />
-                Dashboard
-              </Link>
-              <Link
-                href="#"
-                className="flex items-center gap-4 px-2.5 text-foreground"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                Orders
-              </Link>
-              <Link
-                href="#"
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-              >
-                <Users className="h-5 w-5" />
-                Users
-              </Link>
-               <Link
-                href="#"
-                className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-              >
-                <Building className="h-5 w-5" />
-                Restaurants
-              </Link>
+              {menuLinks.map(link => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                  >
+                    <link.icon className="h-5 w-5" />
+                    {link.label}
+                  </Link>
+              ))}
             </nav>
           </SheetContent>
         </Sheet>
@@ -98,8 +99,8 @@ export function Header() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://picsum.photos/seed/admin/100/100" />
-                  <AvatarFallback>A</AvatarFallback>
+                  <AvatarImage src={`https://picsum.photos/seed/${isPartner ? 'partner' : 'admin'}/100/100`} />
+                  <AvatarFallback>{isPartner ? 'P' : 'A'}</AvatarFallback>
                 </Avatar>
                 <span className="sr-only">User Menu</span>
               </Button>
