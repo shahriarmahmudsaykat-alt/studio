@@ -10,6 +10,15 @@ import Image from "next/image";
 import { CheckCircle, Circle, Loader, Bike } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+export const dynamic = 'force-dynamic';
+
+export async function generateStaticParams() {
+  // Since order IDs are dynamic and not known at build time,
+  // we return an empty array. This tells Next.js to generate
+  // these pages on-demand.
+  return [];
+}
+
 const STEPS = [
   { status: 'Order Placed', icon: CheckCircle, completed: true },
   { status: 'Preparing', icon: Loader, completed: true, isCurrent: false, className: "animate-spin" },

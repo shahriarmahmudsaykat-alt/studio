@@ -1,4 +1,4 @@
-import { getRestaurantBySlug, getMenuForRestaurant } from "@/lib/data";
+import { getRestaurantBySlug, getMenuForRestaurant, getRestaurants } from "@/lib/data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Star, Clock, DollarSign, Utensils } from "lucide-react";
@@ -6,6 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MenuItemCard } from "@/components/menu-item-card";
+
+export async function generateStaticParams() {
+  const restaurants = getRestaurants();
+ 
+  return restaurants.map((restaurant) => ({
+    slug: restaurant.slug,
+  }))
+}
 
 export default function RestaurantPage({ params }: { params: { slug: string } }) {
   const restaurant = getRestaurantBySlug(params.slug);
