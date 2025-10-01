@@ -1,26 +1,13 @@
 import Link from 'next/link';
 import {
-  Bell,
   Home,
-  LineChart,
-  Package,
   ShoppingCart,
-  Users,
-  Building,
   Utensils,
+  LineChart,
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Logo } from '@/components/shared/logo';
-import { Header } from '@/components/shared/header';
 
 export default function PartnerLayout({
   children,
@@ -72,11 +59,8 @@ export default function PartnerLayout({
         </div>
       </div>
       <div className="flex flex-col">
-        <Header />
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-            <div className='flex items-center'>
-                 <h1 className="text-lg font-semibold md:text-2xl">Partner Dashboard</h1>
-            </div>
+        {/* The Header component is provided by the parent (app) layout */}
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 pt-20">
           {children}
         </main>
       </div>

@@ -1,23 +1,13 @@
 import Link from 'next/link';
 import {
-  Bell,
   Home,
   LineChart,
-  Package,
   ShoppingCart,
   Users,
   Building,
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Logo } from '@/components/shared/logo';
 
 export default function AdminLayout({
@@ -35,7 +25,7 @@ export default function AdminLayout({
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
               <Link
-                href="#"
+                href="/admin"
                 className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2 text-primary transition-all hover:text-primary"
               >
                 <Home className="h-4 w-4" />
@@ -77,8 +67,11 @@ export default function AdminLayout({
         </div>
       </div>
       <div className="flex flex-col">
-        {/* We are removing the header from here, since the new (app) layout will provide it */}
+        {/* The Header is provided by the parent (app) layout */}
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 pt-20">
+           <div className='flex items-center'>
+                 <h1 className="text-lg font-semibold md:text-2xl">Admin Dashboard</h1>
+            </div>
           {children}
         </main>
       </div>
