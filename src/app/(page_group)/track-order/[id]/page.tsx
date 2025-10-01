@@ -13,12 +13,10 @@ import { CheckCircle, Circle, Loader, Bike } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
-// This tells Next.js to generate these pages on-demand.
-export const dynamic = 'force-dynamic';
-
 // We provide an empty implementation for generateStaticParams
 // because `output: 'export'` in next.config.ts requires it for dynamic routes.
-// However, since the page is dynamically rendered, we don't need to pre-build any paths.
+// However, since the page is dynamically rendered on the client, 
+// we don't need to pre-build any specific order pages at build time.
 export async function generateStaticParams() {
   return [];
 }
